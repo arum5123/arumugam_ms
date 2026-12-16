@@ -1,5 +1,5 @@
 
-name: Python CI Pipeline
+name: Python Docker CI/CD
 
 on:
   push:
@@ -7,8 +7,11 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
-  test:
+  test-and-build:
     runs-on: ubuntu-latest
 
     steps:
@@ -23,9 +26,25 @@ jobs:
       - name: Run Python tests
         run: python -m unittest discover -s tests -v
 
-      - name: Build Docker image
-        run: docker build -t arumugam-calculator:ci .
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
-      - name: CI Success
-        run: echo "Python tests and Docker build passed!"
+      - name: Login to Docker Hub
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: ${{ github.event_name == 'push' }}
+          tags: |
+            arum5123/arumugam-calculator:latest
+            arum5123/arumugam-calculator:v1
+
+      - name: CI/CD Success
+        run: echo "Python tests and Docker image build completed!"
 
