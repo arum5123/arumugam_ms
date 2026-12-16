@@ -23,6 +23,9 @@ jobs:
       - name: Run Python tests
         run: python -m unittest discover -s tests -v
 
+      - name: Build Docker image
+        run: docker build -t arumugam-calculator:ci .
+
       - name: CI Success
-        run: echo "All Python tests passed!"
+        run: echo "Python tests and Docker build passed!"
 
