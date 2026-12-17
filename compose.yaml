@@ -1,5 +1,7 @@
 services:
   calculator:
-    image: arum5123/arumugam-calculator:latest
-    container_name: calculator-compose
-    restart: "no"
+    build: .
+    container_name: calculator-web
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
