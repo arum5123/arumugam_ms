@@ -44,7 +44,7 @@ jobs:
           tags: |
             arum5123/arumugam-calculator:latest
             arum5123/arumugam-calculator:v1
-
+ arum5123/arumugam-calculator:${{ github.sha }}
       - name: CI/CD Success
         run: echo "Python tests and Docker image build completed!"
 
