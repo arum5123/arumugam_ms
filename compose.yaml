@@ -1,0 +1,5 @@
+services:
+  calculator:
+    image: arum5123/arumugam-calculator:latest
+    container_name: calculator-compose
+    restart: "no"
