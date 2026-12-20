@@ -1,6 +1,7 @@
+
 services:
   web:
-    build: .
+    image: arum5123/arumugam-calculator:latest
     container_name: calculator-web
     restart: unless-stopped
     expose:
@@ -29,3 +30,4 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
+

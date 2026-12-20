@@ -89,10 +89,11 @@ def home():
             else:
                 error = "Invalid operation"
 
-        except ZeroDivisionError:
-            error = "Cannot divide by zero"
-        except ValueError:
-            error = "Please enter valid numbers"
+        except ValueError as e:
+            if str(e) == "Cannot divide by zero":
+                error = "Cannot divide by zero"
+            else:
+                error = "Please enter valid numbers"
 
     return render_template_string(
         HTML, result=result, error=error
